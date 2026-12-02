@@ -12,7 +12,7 @@ const ROT_USD = 396n;
 const ROT_FIRST_BAR = 172;
 const ROT_EVERY = 189;
 const ROT_LOOKBACK = 172;
-const ROT_SWITCH_BPS = 39;
+const ROT_SWITCH_BPS = 84;
 const PACER_SYMBOL = 'SPYX';
 const PACER_USD = 6n;
 const PACER_FIRST_BAR = 120;
@@ -150,8 +150,8 @@ await runBars({
       if (strongest !== null) {
         nextRotCheck += ROT_EVERY;
         if (rotQty === 0n) {
-          rotPendingBuy = strongest;
-        } else if (rotSymbol !== null && strongest !== rotSymbol) {
+          if (strongestMom > 0) rotPendingBuy = strongest;
+        } else if (rotSymbol !== null && strongest !== rotSymbol && strongestMom > 0) {
           const incumbentMom = momentum(rotSymbol, bar);
           if (incumbentMom === null || strongestMom > incumbentMom + ROT_SWITCH_BPS / 10_000) {
             rotPendingSell = rotSymbol;
